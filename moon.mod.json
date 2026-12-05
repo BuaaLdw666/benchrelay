@@ -1,7 +1,0 @@
-{
-  "name": "buaaldw666/benchrelay",
-  "version": "0.1.0",
-  "readme": "README.md",
-  "license": "MIT",
-  "description": "Orchestrate instrument measurements around a receive-only DUT link."
-}

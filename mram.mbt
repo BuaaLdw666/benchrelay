@@ -1,6 +1,6 @@
 ///|
 /// Count differing bits. An absent or truncated readback is never a match.
-pub fn bit_errors(expected : Bytes, observed : Bytes) -> Int {
+pub fn bit_errors(expected : Bytes, observed : Bytes) -> Int32 {
   if expected.length() == 0 || expected.length() != observed.length() {
     return -1
   }

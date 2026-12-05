@@ -1,0 +1,6 @@
+name = "buaaldw666/benchrelay"
+version = "0.1.0"
+license = "MIT"
+readme = "README.md"
+preferred_target = "js"
+repository = "https://github.com/BuaaLdw666/benchrelay"

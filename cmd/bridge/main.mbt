@@ -1,5 +1,5 @@
 ///|
-extern "js" fn expose(callback : (Int, Int, Int, Int, Int, Int, Int, Int, Bytes, Bytes) -> String) -> Unit =
+extern "js" fn expose(callback : (Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes, Bytes) -> String) -> Unit =
   #| (callback) => { module.exports = callback; }
 
 ///|

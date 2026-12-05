@@ -1,0 +1,3 @@
+import { "buaaldw666/benchrelay" @bench }
+pkgtype(kind: "executable")
+options(link: { "js": { "format": "cjs" } })

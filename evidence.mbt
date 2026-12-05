@@ -2,9 +2,9 @@
 /// Inputs use the adapter's declared integer unit, e.g. mV or milli-degrees.
 /// Timestamps are elapsed ms on a shared run clock (at most 24 days).
 pub struct Evidence {
-  mut group_id : Int
-  since : Array[Int]
-  last_read : Array[Int]
+  mut group_id : Int32
+  since : Array[Int32]
+  last_read : Array[Int32]
 }
 
 ///|
@@ -13,7 +13,7 @@ pub fn new_evidence() -> Evidence {
 }
 
 ///|
-pub fn Evidence::reset(self : Evidence, id : Int) -> Unit {
+pub fn Evidence::reset(self : Evidence, id : Int32) -> Unit {
   self.group_id = id
   for slot in 0..<16 {
     self.since[slot] = -1
@@ -22,7 +22,7 @@ pub fn Evidence::reset(self : Evidence, id : Int) -> Unit {
 }
 
 ///|
-pub fn Evidence::reading(self : Evidence, engine : Engine, id : Int, slot : Int, now : Int, target : Int, measured : Int, tolerance : Int, settle : Int) -> String {
+pub fn Evidence::reading(self : Evidence, engine : Engine, id : Int32, slot : Int32, now : Int32, target : Int32, measured : Int32, tolerance : Int32, settle : Int32) -> String {
   if !engine.active || id != self.group_id || engine.group_id != id { return "reject:stale" }
   if slot < 0 || slot > 15 || (engine.required & (1 << slot)) == 0 { return "reject:device" }
   if now < 0 || now > 2000000000 || tolerance < 0 || settle < 0 || settle > 86400000 {
@@ -50,7 +50,7 @@ pub fn Evidence::reading(self : Evidence, engine : Engine, id : Int, slot : Int,
 /// The adapter supplies a conservative lower bound for acquisition start in the
 /// shared clock. -1 means unknown. Readback observations assume device stability
 /// between polls; this does not certify an unobserved analogue transient.
-pub fn Evidence::covers(self : Evidence, engine : Engine, started : Int, now : Int, holds : Array[Int]) -> Bool {
+pub fn Evidence::covers(self : Evidence, engine : Engine, started : Int32, now : Int32, holds : Array[Int32]) -> Bool {
   if started < 0 || started > now || holds.length() != 16 ||
      self.group_id != engine.group_id || engine.required != engine.ready { return false }
   for slot in 0..<16 {

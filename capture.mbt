@@ -1,5 +1,5 @@
 ///|
-pub fn Engine::sample(self : Engine, id : Int, repeat : Int, timing_proven : Bool, expected : Bytes, observed : Bytes) -> String {
+pub fn Engine::sample(self : Engine, id : Int32, repeat : Int32, timing_proven : Bool, expected : Bytes, observed : Bytes) -> String {
   if !self.active || self.group_id != id { return "reject:stale" }
   if repeat < 0 || repeat >= self.planned { return "reject:repeat" }
   if self.seen[repeat] { return "reject:duplicate" }
@@ -19,7 +19,7 @@ pub fn Engine::sample(self : Engine, id : Int, repeat : Int, timing_proven : Boo
 
 ///|
 /// Result columns: group, observed repeats, missing, timing-unverified, eligible errors, eligible bits.
-pub fn Engine::finish(self : Engine, id : Int) -> String {
+pub fn Engine::finish(self : Engine, id : Int32) -> String {
   if !self.active || self.group_id != id { return "reject:stale" }
   self.active = false
   let missing = self.planned - self.completed
