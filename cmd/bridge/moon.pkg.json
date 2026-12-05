@@ -1,0 +1,14 @@
+{
+  "is-main": true,
+  "import": [
+    {
+      "path": "buaaldw666/benchrelay",
+      "alias": "bench"
+    }
+  ],
+  "link": {
+    "js": {
+      "format": "cjs"
+    }
+  }
+}
