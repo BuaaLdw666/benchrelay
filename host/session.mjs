@@ -2,7 +2,7 @@ import {integer,bytes} from './plan.mjs';
 export function session(dispatch, profiles, emit) {
   let active = null;
   let lastTime = -1;
-  const call = (op,id,a=0,b=0,c=0,d=0,f=0,g=0,x=Buffer.alloc(0),y=Buffer.alloc(0)) =>
+  const call = (op,id,a=0,b=0,c=0,d=0,f=0,g=0,x=new Uint8Array(0),y=new Uint8Array(0)) =>
     dispatch(op,id,a,b,c,d,f,g,x,y);
   function finish(reason) {
     if (!active) return;

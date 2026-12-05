@@ -7,7 +7,9 @@ export function integer(value, minimum, maximum, name) {
 export function bytes(hex) {
   if (typeof hex !== 'string' || hex.length === 0 || hex.length > 2097152 ||
       hex.length % 2 || /[^a-f0-9]/i.test(hex)) throw new Error('invalid hex payload');
-  return Buffer.from(hex, 'hex');
+  const result = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < result.length; i++) result[i] = parseInt(hex.slice(2*i, 2*i+2), 16);
+  return result;
 }
 export function loadPlan(raw) {
   const profiles = new Map();

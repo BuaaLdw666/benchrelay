@@ -1,0 +1,17 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {dirname,resolve} from 'node:path';
+import {trace} from '../examples/generate.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const moduleUrl=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const plan=moduleUrl(read('host/plan.mjs'));
+const session=moduleUrl(read('host/session.mjs').replace("'./plan.mjs'",JSON.stringify(plan)));
+const compiled=read('_build/js/debug/build/cmd/bridge/bridge.js').replace(/^\/\/# sourceMappingURL=.*$/gm,'');
+const engine=moduleUrl('export function createCore(){const module={exports:{}};\n'+compiled+'\nreturn module.exports;}');
+const live=moduleUrl(read('gui/live.mjs'));
+const app=read('gui/app.mjs').replace("'@plan'",JSON.stringify(plan)).replace("'@session'",JSON.stringify(session)).replace("'@engine'",JSON.stringify(engine)).replace("'@live'",JSON.stringify(live));
+const demo=JSON.stringify({plan:JSON.parse(read('examples/plan.json')),events:[...trace()]}).replaceAll('<','\\u003c');
+const html=read('gui/index.html').replace('/* CSS */',()=>read('gui/style.css')).replace('<!-- DATA -->',()=>demo).replace('/* APP */',()=>app);
+const output=resolve(process.argv[2] || '_build/BenchRelay.html');
+mkdirSync(dirname(output),{recursive:true});
+writeFileSync(output,html);
+console.log(output);
