@@ -4,17 +4,21 @@
 pub struct Evidence {
   mut group_id : Int
   since : Array[Int]
+  last_read : Array[Int]
 }
 
 ///|
 pub fn new_evidence() -> Evidence {
-  { group_id: -1, since: Array::make(16, -1) }
+  { group_id: -1, since: Array::make(16, -1), last_read: Array::make(16, -1) }
 }
 
 ///|
 pub fn Evidence::reset(self : Evidence, id : Int) -> Unit {
   self.group_id = id
-  for slot in 0..<16 { self.since[slot] = -1 }
+  for slot in 0..<16 {
+    self.since[slot] = -1
+    self.last_read[slot] = -1
+  }
 }
 
 ///|
@@ -24,6 +28,13 @@ pub fn Evidence::reading(self : Evidence, engine : Engine, id : Int, slot : Int,
   if now < 0 || now > 2000000000 || tolerance < 0 || settle < 0 || settle > 86400000 {
     return "reject:range"
   }
+  let prior = self.last_read[slot]
+  if prior > now { return "reject:past-readback" }
+  if prior >= 0 && now - prior > 1500 {
+    self.since[slot] = -1
+    engine.ready = engine.ready & (65535 ^ (1 << slot))
+  }
+  self.last_read[slot] = now
   let delta = measured.to_int64() - target.to_int64()
   if delta > tolerance.to_int64() || delta < -tolerance.to_int64() {
     self.since[slot] = -1
@@ -44,6 +55,7 @@ pub fn Evidence::covers(self : Evidence, engine : Engine, started : Int, now : I
      self.group_id != engine.group_id || engine.required != engine.ready { return false }
   for slot in 0..<16 {
     if (engine.required & (1 << slot)) != 0 {
+      if self.last_read[slot] < 0 || now - self.last_read[slot] > 1500 { return false }
       if self.since[slot] < 0 || started - self.since[slot] < holds[slot] { return false }
     }
   }
