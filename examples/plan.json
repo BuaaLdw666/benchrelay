@@ -1,0 +1,42 @@
+{
+  "profiles": [
+    {
+      "name": "mram-demo",
+      "expected": "aa55",
+      "repeats": 100,
+      "devices": [
+        {
+          "name": "vdd",
+          "min": 0,
+          "max": 1000,
+          "target": 900,
+          "tolerance": 3,
+          "settle_ms": 10
+        }
+      ]
+    },
+    {
+      "name": "two-rail-demo",
+      "expected": "aa55",
+      "repeats": 2,
+      "devices": [
+        {
+          "name": "vdd",
+          "min": 0,
+          "max": 1000,
+          "target": 900,
+          "tolerance": 3,
+          "settle_ms": 10
+        },
+        {
+          "name": "vio",
+          "min": 0,
+          "max": 2000,
+          "target": 1800,
+          "tolerance": 5,
+          "settle_ms": 5
+        }
+      ]
+    }
+  ]
+}
