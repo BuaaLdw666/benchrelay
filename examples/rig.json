@@ -1,0 +1,20 @@
+{
+  "dut": {
+    "port": "COM_DEMO_DUT",
+    "baud": 115200
+  },
+  "supplies": {
+    "vdd": {
+      "port": "COM_DEMO_VDD",
+      "baud": 9600,
+      "min_mV": 0,
+      "max_mV": 1000
+    },
+    "vio": {
+      "port": "COM_DEMO_VIO",
+      "baud": 9600,
+      "min_mV": 0,
+      "max_mV": 1800
+    }
+  }
+}
